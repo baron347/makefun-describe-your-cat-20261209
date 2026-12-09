@@ -15,6 +15,10 @@ LINE = (
 
 
 def main() -> None:
+    # Gate, same bounds the sealed scorer enforces: 1-200 chars, not
+    # whitespace only. Fail loudly here rather than shipping an invalid line.
+    if not 1 <= len(LINE) <= 200 or not LINE.strip():
+        raise SystemExit("entry line outside the 1-200 character gate")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
